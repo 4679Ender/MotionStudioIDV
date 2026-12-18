@@ -6,10 +6,10 @@
     "version": "1.0.0.0",
     "apiVersion": "3.0.0.0",
     "author": "IGAL",
-    "icon": "https://raw.githubusercontent.com/4679Ender/neo-bpsys-wpf.MotionStudio/refs/heads/main/icon.png",
-    "readme": "https://raw.githubusercontent.com/4679Ender/neo-bpsys-wpf.MotionStudio/refs/heads/main/README.md",
-    "url": "https://github.com/4679Ender/neo-bpsys-wpf.MotionStudio",
-    "downloadURL": "https://github.com/4679Ender/neo-bpsys-wpf.MotionStudio/releases/download/v1.0.0.0/neo-bpsys-wpf.MotionStudio.zip",
+    "icon": "https://raw.githubusercontent.com/4679Ender/MotionStudioIDV/refs/heads/main/icon.png",
+    "readme": "https://raw.githubusercontent.com/4679Ender/MotionStudioIDV/refs/heads/main/README.md",
+    "url": "https://github.com/4679Ender/MotionStudioIDV",
+    "downloadURL": "https://github.com/4679Ender/MotionStudioIDV/releases/download/v1.0.0.0/neo-bpsys-wpf.MotionStudio.zip",
     "sha256": "2b1296334dfcd12904b504eb6a220ceeacdffd7ee87f77bb2fdb53d5fe567ee9"
   }
 }
