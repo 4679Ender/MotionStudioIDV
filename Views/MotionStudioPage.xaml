@@ -1,0 +1,370 @@
+<Page
+    x:Class="neo_bpsys_wpf.MotionStudio.Views.MotionStudioPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:viewModels="clr-namespace:neo_bpsys_wpf.MotionStudio.ViewModels"
+    Title="动效工坊"
+    d:DataContext="{d:DesignInstance Type=viewModels:MotionStudioPageViewModel}"
+    d:DesignHeight="720"
+    d:DesignWidth="1200"
+    Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+    mc:Ignorable="d">
+
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="340" />
+        </Grid.ColumnDefinitions>
+
+        <!--  左：窗口与可动目标  -->
+        <Grid Grid.Column="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                Grid.Row="0"
+                Margin="0,0,0,6"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Text="① 选择前台窗口" />
+
+            <ComboBox
+                Grid.Row="1"
+                Margin="0,0,0,12"
+                DisplayMemberPath="DisplayName"
+                ItemsSource="{Binding Windows}"
+                SelectedItem="{Binding SelectedWindow}" />
+
+            <Grid Grid.Row="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock
+                    Grid.Row="0"
+                    Margin="0,0,0,6"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    Text="② 选择要动的控件" />
+
+                <ListBox
+                    Grid.Row="1"
+                    ItemsSource="{Binding Controls}"
+                    SelectedItem="{Binding SelectedControl}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2">
+                                <TextBlock FontSize="13" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{Binding Badge}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock
+                    Grid.Row="2"
+                    Margin="0,6,0,0"
+                    FontSize="11"
+                    Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                    Text="该控件还没有行为锚点，写入时会自动补发一个并保存布局。"
+                    TextWrapping="Wrap">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedControlNeedsGuid}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Grid>
+        </Grid>
+
+        <!--  中：时机 + 预设 + 参数  -->
+        <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock
+                    Margin="0,0,0,6"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    Text="③ 什么时候播" />
+
+                <ComboBox
+                    Margin="0,0,0,4"
+                    DisplayMemberPath="Title"
+                    ItemsSource="{Binding Events}"
+                    SelectedItem="{Binding SelectedEvent}" />
+
+                <TextBlock
+                    Margin="0,0,0,8"
+                    FontSize="11"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    Text="转场类动效只响应选人 / 换位；禁选、倒计时这类事件请用「单次」预设。"
+                    TextWrapping="Wrap" />
+
+                <StackPanel Margin="0,0,0,12" Orientation="Horizontal">
+                    <StackPanel Width="150" Margin="0,0,8,0">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="阵营过滤" />
+                        <ComboBox ItemsSource="{Binding CampChoices}" SelectedItem="{Binding Camp}" />
+                    </StackPanel>
+                    <StackPanel Width="150">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="槽位过滤" />
+                        <ComboBox ItemsSource="{Binding SlotChoices}" SelectedItem="{Binding Slot}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock
+                    Margin="0,0,0,6"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    Text="④ 选一个动效" />
+
+                <ListBox
+                    MaxHeight="220"
+                    Margin="0,0,0,12"
+                    ItemsSource="{Binding Presets}"
+                    SelectedItem="{Binding SelectedPreset}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="0,2">
+                                <TextBlock FontSize="13" FontWeight="SemiBold" Text="{Binding DisplayName}" />
+                                <TextBlock
+                                    FontSize="11"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    Text="{Binding Hint}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock
+                    Margin="0,0,0,6"
+                    FontSize="13"
+                    FontWeight="SemiBold"
+                    Text="⑤ 调参数（只有这几个，不用碰节点）" />
+
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                            <Run Text="时长 " /><Run Text="{Binding DurationMs, Mode=OneWay}" /><Run Text=" ms" />
+                        </TextBlock>
+                        <Slider
+                            Maximum="2000"
+                            Minimum="80"
+                            TickFrequency="20"
+                            Value="{Binding DurationMs}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                            <Run Text="位移 " /><Run Text="{Binding DistancePx, Mode=OneWay}" /><Run Text=" px" />
+                        </TextBlock>
+                        <Slider
+                            Maximum="600"
+                            Minimum="0"
+                            TickFrequency="10"
+                            Value="{Binding DistancePx}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="0">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="缓动曲线" />
+                        <ComboBox ItemsSource="{Binding EasingChoices}" SelectedItem="{Binding Easing}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1" Grid.Column="2">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="滑入方向" />
+                        <ComboBox ItemsSource="{Binding DirectionChoices}" SelectedItem="{Binding Direction}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="0">
+                        <TextBlock FontSize="11" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                            <Run Text="起始缩放 " /><Run Text="{Binding FromScale, Mode=OneWay}" />
+                        </TextBlock>
+                        <Slider
+                            Maximum="1.5"
+                            Minimum="0.2"
+                            TickFrequency="0.02"
+                            Value="{Binding FromScale}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="叠加淡入" />
+                        <CheckBox
+                            Content="同时淡入"
+                            IsChecked="{Binding IncludeFade}"
+                            ToolTip="关掉后滑入/弹入只做位移或缩放，不再改透明度" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,8,0,0">
+                        <TextBlock
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            Text="动效名称（留空自动生成）" />
+                        <TextBox Text="{Binding BehaviorName, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock
+                            Margin="0,4,0,0"
+                            FontSize="11"
+                            Foreground="{DynamicResource SystemFillColorCautionBrush}"
+                            Text="编辑模式：应用会覆盖列表里选中的那条动效"
+                            TextWrapping="Wrap"
+                            Visibility="Collapsed">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsEditingExisting}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+
+                <WrapPanel Margin="0,8,0,0">
+                    <Button
+                        MinWidth="110"
+                        Height="32"
+                        Margin="0,0,8,0"
+                        Command="{Binding ApplyCommand}"
+                        Content="写入并应用" />
+                    <Button
+                        MinWidth="80"
+                        Height="32"
+                        Margin="0,0,8,0"
+                        Command="{Binding NewBehaviorCommand}"
+                        Content="新建一条" />
+                    <Button
+                        MinWidth="90"
+                        Height="32"
+                        Margin="0,0,8,0"
+                        Command="{Binding PreviewCommand}"
+                        Content="预览一次" />
+                    <Button
+                        Height="32"
+                        Command="{Binding ReloadCommand}"
+                        Content="刷新" />
+                </WrapPanel>
+
+                <Border
+                    Margin="0,12,0,0"
+                    Padding="10"
+                    Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                    CornerRadius="6">
+                    <TextBlock
+                        FontSize="12"
+                        Text="{Binding StatusMessage}"
+                        TextWrapping="Wrap" />
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!--  右：已有动效与备份  -->
+        <Grid Grid.Column="4">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <TextBlock
+                Grid.Row="0"
+                Margin="0,0,0,6"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Text="这个控件已有的动效" />
+
+            <ListBox
+                Grid.Row="1"
+                ItemsSource="{Binding Behaviors}"
+                SelectedItem="{Binding SelectedBehavior}">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="0,2">
+                            <TextBlock FontSize="12" Text="{Binding Name}" />
+                            <TextBlock
+                                FontSize="11"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                                <Run Text="{Binding KindText, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding Summary, Mode=OneWay}" />
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <Button
+                Grid.Row="2"
+                Margin="0,8,0,16"
+                Height="30"
+                Command="{Binding DeleteBehaviorCommand}"
+                Content="删除选中的动效" />
+
+            <TextBlock
+                Grid.Row="3"
+                Margin="0,0,0,6"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Text="自动备份（写坏了一键还原）" />
+
+            <ListBox
+                Grid.Row="4"
+                DisplayMemberPath="Display"
+                ItemsSource="{Binding Backups}"
+                SelectedItem="{Binding SelectedBackup}" />
+
+            <Button
+                Grid.Row="5"
+                Margin="0,8,0,0"
+                Height="30"
+                Command="{Binding RestoreBackupCommand}"
+                Content="还原到这个版本" />
+        </Grid>
+    </Grid>
+</Page>

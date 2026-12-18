@@ -1,0 +1,15 @@
+{
+  "top.igal.bpsys.MotionStudio": {
+    "id": "top.igal.bpsys.MotionStudio",
+    "name": "动效工坊 Motion Studio",
+    "description": "用预设和滑杆代替节点图，为前台窗口控件快速生成 BP 动效（视觉动画），产物与内置 Designer 行为图完全互通。",
+    "version": "1.0.0.0",
+    "apiVersion": "3.0.0.0",
+    "author": "IGAL",
+    "icon": "https://raw.githubusercontent.com/<你的GitHub用户名>/neo-bpsys-wpf.MotionStudio/main/icon.png",
+    "readme": "https://raw.githubusercontent.com/<你的GitHub用户名>/neo-bpsys-wpf.MotionStudio/main/README.md",
+    "url": "https://github.com/<你的GitHub用户名>/neo-bpsys-wpf.MotionStudio",
+    "downloadURL": "https://github.com/<你的GitHub用户名>/neo-bpsys-wpf.MotionStudio/releases/download/v1.0.0.0/neo-bpsys-wpf.MotionStudio.zip",
+    "sha256": "2b1296334dfcd12904b504eb6a220ceeacdffd7ee87f77bb2fdb53d5fe567ee9"
+  }
+}

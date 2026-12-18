@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RootNamespace>neo_bpsys_wpf.MotionStudio</RootNamespace>
+    <AssemblyName>neo-bpsys-wpf.MotionStudio</AssemblyName>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Configurations>Debug;Release</Configurations>
+    <Platforms>AnyCPU;x64</Platforms>
+
+    <!-- 宿主源码目录：默认指向同级的 refs/neo-bpsys-wpf，可用 -p:BpsysRepoDir=... 覆盖 -->
+    <BpsysRepoDir Condition="'$(BpsysRepoDir)' == ''">$(MSBuildThisFileDirectory)..\refs\neo-bpsys-wpf\</BpsysRepoDir>
+    <BpsysRepoDir>$([MSBuild]::EnsureTrailingSlash('$(BpsysRepoDir)'))</BpsysRepoDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- tools 下是独立调试工程，不参与插件本体编译 -->
+    <Compile Remove="tools\**" />
+    <Page Remove="tools\**" />
+    <None Remove="tools\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(BpsysRepoDir)neo-bpsys-wpf.PluginSdk\neo-bpsys-wpf.PluginSdk.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="manifest.yml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="icon.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="README.md">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </None>
+    <None Include="Presets\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <Import Project="$(BpsysRepoDir)neo-bpsys-wpf.PluginSdk\neo-bpsys-wpf.PluginSdk.targets"
+          Condition="Exists('$(BpsysRepoDir)neo-bpsys-wpf.PluginSdk\neo-bpsys-wpf.PluginSdk.targets')" />
+
+</Project>
